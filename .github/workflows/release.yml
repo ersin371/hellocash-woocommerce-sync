@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build plugin zip
+        run: |
+          set -euo pipefail
+          STAGE="$(mktemp -d)"
+          mkdir -p "$STAGE/hellocash-woocommerce-sync"
+          tar -cf - \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='tests' \
+            --exclude='phpunit.xml' \
+            --exclude='.gitignore' \
+            --exclude='vendor' \
+            --exclude='*.zip' \
+            --exclude='phpunit.phar' \
+            --exclude='.phpunit.result.cache' \
+            --exclude='dist' \
+            . | tar -C "$STAGE/hellocash-woocommerce-sync" -xf -
+          (cd "$STAGE" && zip -r "$GITHUB_WORKSPACE/hellocash-woocommerce-sync.zip" hellocash-woocommerce-sync)
+          unzip -l hellocash-woocommerce-sync.zip | head
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: hellocash-woocommerce-sync.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
