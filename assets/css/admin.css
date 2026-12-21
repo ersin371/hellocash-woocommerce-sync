@@ -1,0 +1,60 @@
+.hellocash-settings .description {
+	margin-top: 4px;
+}
+
+.hellocash-log {
+	max-height: 280px;
+	overflow: auto;
+	background: #1d2327;
+	color: #f0f0f1;
+	padding: 12px;
+	white-space: pre-wrap;
+}
+
+.hellocash-error {
+	color: #b32d2e;
+}
+
+.hellocash-metabox .button {
+	margin: 0 4px 6px 0;
+}
+
+.hellocash-article-results {
+	display: block;
+	margin-top: 4px;
+}
+
+.hellocash-article-results button {
+	display: block;
+	margin: 2px 0;
+	text-align: left;
+}
+
+.hellocash-progress {
+	background: #dcdcde;
+	height: 16px;
+	border-radius: 8px;
+	overflow: hidden;
+	max-width: 520px;
+}
+
+.hellocash-progress-bar {
+	background: #2271b1;
+	height: 100%;
+	width: 0;
+	transition: width 0.2s ease;
+}
+
+.hellocash-article-current {
+	display: inline-block;
+	margin-left: 8px;
+	color: #50575e;
+}
+
+.hellocash-payment-map-row code {
+	margin: 0 6px;
+}
+
+.hellocash-refresh-lists {
+	margin-left: 6px;
+}
